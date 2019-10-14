@@ -2,7 +2,7 @@
 
 # Background
 
-<< Full description of use cases and applications will be posted after paper publication.
+**Note: Full description of use cases and applications will be posted after paper publication**.
 
 # **4.0 Example Applications**
 There are an enormous number of potential applications for Trellis++ with its OSC+PAC model.  Here we show a few illustrative examples, but this list should by no means be considered exhaustive or even fully representative.
