@@ -8,7 +8,7 @@ Trellis++ provides the first primitive, i.e., integrity protection of the privat
 h_SHA256(“Trellis++”)=“717860..1da0e5e979f95f68”
 
 <p align="center">
-  <img height="300" src="https://raw.githubusercontent.com/trellisfw/osc-definitions/master/assets/images/cryptographic_hash_functions.png">
+  <img height="50" src="https://raw.githubusercontent.com/trellisfw/osc-definitions/master/assets/images/cryptographic_hash_functions.png">
 </p>
 
 The hash function h comprises the following properties:
