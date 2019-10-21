@@ -6,18 +6,27 @@
 ## Cryptographic Hash Functions and Data Integrity
 
 Trellis++ provides the first primitive, i.e., integrity protection of the private data and software code utilizing cryptographic hash functions. Cryptographic hash functions represent an input string or message as a hash value, i.e., a message digest.  This message digest is a compact and uniquely identifiable representation of the input string. More formally, cryptographic hash functions (hash functions in short) map an arbitrary length input message $m$ to a fixed-length output h(m) referred to as hash-code, hash-value, or hash. For example: hash = h(m)
-h_{SHA256}(“Trellis++”)=“717860..1da0e5e979f95f68”
+h_SHA256(“Trellis++”)=“717860..1da0e5e979f95f68”
 
 {cryptographic_hash_functions.png}
 
 The hash function h comprises the following properties:
-* **Compression**: the function h with a domain D and range R maps a finite input of arbitrary bit-length, to an output h(x) of fixed-length; that is, h: D -> R and |D| > |R| and R is $n$ bits long.
-* **Easy forward computation**: given an input string $x$ and a function h, h(x) is easy to compute.
-* **Preimage resistance**: The output of the hash function $h$ must not reveal any information about the input message $m$. That is, given a message digest y but no corresponding input string x, it is computationally infeasible to find h(x') = y.
+* **Compression**: the function h with a domain D and range R maps a finite input of arbitrary bit-length, to an output h(x) of fixed-length; that is, h: D -> R and |D| > |R| and R is n bits long.
+* **Easy forward computation**: given an input string x and a function h, h(x) is easy to compute.
+* **Preimage resistance**: The output of the hash function h must not reveal any information about the input message $m$. That is, given a message digest y but no corresponding input string x, it is computationally infeasible to find h(x') = y.
 * 2nd-preimage resistance: Given a fixed x and x != x', it is computationally infeasible to find h(x) = h(x').
 * **Collision Resistance**: In simple words, it is extremely unlikely to find two different inputs that can produce the same digest (output.) It is computationally infeasible to compute h(x) = h(x'), given any two x and x’ where x and x' are distinct.
 
 
+## Public Key Encryption (PKE) Schemes
+
+%For the following discussion, we use concepts [1]. Trellis++ provides a primitive for confidentiality through Public Key Encryption (PKE) Schemes. A transformation $E_k$ defines encryption of a message/plaintext $m$ to obtain a ciphertext $c$ using key $k$. That is, $c = E_k(m)$.  A transformation $D_{k’}$ defines decryption of a ciphertext $c$ to obtain the original message $m$ using key $k’$. That is, $m = D_{k’}(c)$.  Keys $k$ and $k’$ are said to have an _asymmetric_ relationship in that a message encrypted with one key can only be decrypted with the other and vice-versa.  A public-key encryption scheme PKE generates two asymmetric binary keys used to encrypt and sign data; the public key $b$ and the private/secret key $v$.  The private key $v$ is assumed to be kept in a secure place and never exposed/revealed to an adversarial environment, ideally not even in an encrypted form.  The security of PKE relies on it being computationally infeasible for an adversary to discover $v$ given $b$. 
+
+When PKE is used for encryption, two participants can exchange public keys prior to commencing encrypted communication. When one participant needs to send an encrypted message $m$ to the other, the sender can compute $c_b = E_b(m)$ where $b$ is the public key of the recipient, and then send $c_b$ over a potentially untrusted channel to the recipient, whose exclusive knowledge of their private key $v$ allows them to successfully decrypt the message by computing $m = D_v(c_b)$.
+
+When used for authentication and data integrity, a participant wishes to prove that they are the holder of a particular private key $v$ without disclosing $v$ and also wishes to guarantee that some message is not altered after creation by an adversary.  To accomplish this, the participant starts with a known message $m$ of arbitrary length, they create a fixed-length hash of that message $h(m)$, and then they compute a message signature as $c_v = E_v(h(m))$.  This message signature $c_v$ and the corresponding public key $b$ are included with the original message $m$ and transferred to a recipient over a potentially untrusted channel.  The recipient is able to compute $h’(m) = D_b(c_v)$ using the public key $b$ and the signature $c_v$, and can say with the mathematical confidence of computational infeasibility (assuming sufficient entropy in $m$) that if $h(m)=h’(m)$ then the signature could only have been created by someone with knowledge of the private key $v$ corresponding to the public key $b$, and they can also say with confidence that the message has not been altered since the signature was created.
+
+%What remains is a mechanism to decide which public keys are trustworthy and which are not: i.e. we need a method to ensure that a valid key is _authentic_. The use of _Public Key Infrastructure_ (PKI) enhances the security guarantees of the PKE schemes through the inclusion of a trusted third party called an issuer or _certified authority_ (CA). An issuer generates digital certificates containing a client’s public key which the issuer signs with their private key.  The issuer distributes their public key set through an accepted channel to all PKI participants, and therefore any participant which can prove they hold the private key corresponding to a public key from a digital certificate signed by the trusted issuer is assumed to be attested as trustworthy by the issuer. 
 
 # Architecture
 
