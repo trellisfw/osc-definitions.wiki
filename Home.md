@@ -6,7 +6,20 @@
 
 ### Trellis++ model without TEEs
 
+he creation of a group and member-private-keys follows the next steps:
+* The issuer creates an issuing-private-key for the new group.
+* The issuer creates the group certificate that contains the group-public-key.
+* Through bulk-provisioning, the issuer generates unique Intel EPID member-private-keys.
+* A member creates an Intel EPID signature digitally signing a message m with the Intel EPID member-private-key.
+* The verifier checks the validity of a digital signature using the group-public-key that is embedded in the group digital certificate.
 
+Some notes regarding the issuer and group signatures:
+
+* The issuer keeps the issuing-private-key in a secure place.
+* The issuer builds and maintains the revocation lists.
+* The issuer forgets any member-private-keys.
+* A single group-public-key corresponds to every member-private-key in the group.
+* The generated Intel EPID signature does not reveal any member's private identifiable information.
 
 **Note: Full description of use cases and applications will be posted after paper publication**.
 
