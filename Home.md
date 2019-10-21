@@ -20,9 +20,9 @@ The hash function h comprises the following properties:
 
 ## Public Key Encryption (PKE) Schemes
 
-For the following discussion, we use concepts [1]. Trellis++ provides a primitive for confidentiality through Public Key Encryption (PKE) Schemes. A transformation E_k defines encryption of a message/plaintext m to obtain a ciphertext c using key k. That is, c = E_k(m).  A transformation D_{k’} defines decryption of a ciphertext $c$ to obtain the original message $m$ using key k’. That is, m = D_{k’}(c). Keys k and k’ are said to have an _asymmetric_ relationship in that a message encrypted with one key can only be decrypted with the other and vice-versa.  A public-key encryption scheme PKE generates two asymmetric binary keys used to encrypt and sign data; the public key b and the private/secret key v.  The private key $v$ is assumed to be kept in a secure place and never exposed/revealed to an adversarial environment, ideally not even in an encrypted form.  The security of PKE relies on it being computationally infeasible for an adversary to discover v given b. 
+For the following discussion, we use concepts [1]. Trellis++ provides a primitive for confidentiality through Public Key Encryption (PKE) Schemes. A transformation E_k defines encryption of a message/plaintext m to obtain a ciphertext c using key k. That is, c = E_k(m).  A transformation D_{k’} defines decryption of a ciphertext $c$ to obtain the original message $m$ using key k’. That is, m = D_{k’}(c). Keys k and k’ are said to have an _asymmetric_ relationship in that a message encrypted with one key can only be decrypted with the other and vice-versa.  A public-key encryption scheme PKE generates two asymmetric binary keys used to encrypt and sign data; the public key b and the private/secret key v.  The private key $v$ is assumed to be kept in a secure place and never exposed/revealed to an adversarial environment, ideally not even in an encrypted form.  The security of PKE relies on it being computationally infeasible for an adversary to discover **v** given **b**. 
 
-When PKE is used for encryption, two participants can exchange public keys prior to commencing encrypted communication. When one participant needs to send an encrypted message $m$ to the other, the sender can compute c_b = E_b(m) where b is the public key of the recipient, and then send $c_b$ over a potentially untrusted channel to the recipient, whose exclusive knowledge of their private key $v$ allows them to successfully decrypt the message by computing m = D_v(c_b).
+When PKE is used for encryption, two participants can exchange public keys prior to commencing encrypted communication. When one participant needs to send an encrypted message m to the other, the sender can compute c_b = E_b(m) where b is the public key of the recipient, and then send c_b over a potentially untrusted channel to the recipient, whose exclusive knowledge of their private key $v$ allows them to successfully decrypt the message by computing m = D_v(c_b).
 
 When used for authentication and data integrity, a participant wishes to prove that they are the holder of a particular private key v without disclosing $v$ and also wishes to guarantee that some message is not altered after creation by an adversary.  To accomplish this, the participant starts with a known message $m$ of arbitrary length, they create a fixed-length hash of that message h(m), and then they compute a message signature as c_v = E_v(h(m)).  This message signature c_v and the corresponding public key $b$ are included with the original message $m$ and transferred to a recipient over a potentially untrusted channel.  The recipient is able to compute h’(m) = D_b(c_v) using the public key b and the signature c_v, and can say with the mathematical confidence of computational infeasibility (assuming sufficient entropy in m) that if h(m)=h’(m) then the signature could only have been created by someone with knowledge of the private key $v$ corresponding to the public key b, and they can also say with confidence that the message has not been altered since the signature was created.
 
@@ -31,7 +31,7 @@ What remains is a mechanism to decide which public keys are trustworthy and whic
 
 ## Trusted Execution Environments
 
-Trusted Execution Environments (TEEs) are a recent industry innovation to enhance the privacy of data and computation~\cite{br2018blockchain}. Through specialized execution environments (enclaves) TEEs defend against an adversarial environment, i.e., operating system, hypervisor, firmware, and drivers. TEEs include functionality to encrypt sensitive communications, seal (encrypt) data, and verify the integrity of code and data.
+Trusted Execution Environments (TEEs) are a recent industry innovation to enhance the privacy of data and computation [Brandenburger]. Through specialized execution environments (enclaves) TEEs defend against an adversarial environment, i.e., operating system, hypervisor, firmware, and drivers. TEEs include functionality to encrypt sensitive communications, seal (encrypt) data, and verify the integrity of code and data.
 
 ### Intel SGX
 
@@ -53,9 +53,7 @@ Remote attestation requires the Quoting Enclave (QE), shown as the bottom box in
 * The application transmits the QUOTE and manifest to the server/broker.
 * Intel Attestation Services (IAS) validate the QUOTE signature. The server validates the integrity of the manifest using the QUOTE structure. The server confirms the expected answer to the original challenge (checks the challenge-response).
 
-
 This process (remote attestation) allows the participants to attest that a particular combination of code, data, and parameters is running in a genuine Intel SGX-enabled CPU. The QUOTE can be verified using Intel’s Attestation Services. Please refer to [2] for a detailed description of the Remote Attestation process.
-
 
 # Architecture
 
@@ -89,7 +87,7 @@ A farmer would like to report the dates they planted various fields to the Farm 
 
 ## 4.3 Trust Level 2: Net Nutrient Application from Animal Waste Fertilizer
 
-A livestock farmer must maintain records of total nitrogen, phosphorous, and potassium amounts applied to farm fields through the spreading of manure for approval from state environmental agencies.  
+A livestock farmer must maintain records of total nitrogen, phosphorus, and potassium amounts applied to farm fields through the spreading of manure for approval from state environmental agencies.  
 	
 ## 4.4 Trust Level 2: Certified Fishing Catch Area
 The global fishing industry would like to eliminate over-fishing by requiring fishing vessels to catch fish only in approved areas. 
