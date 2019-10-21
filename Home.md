@@ -6,7 +6,7 @@
 
 ### Trellis++ model without TEEs
 
-he creation of a group and member-private-keys follows the next steps:
+The creation of a group and member-private-keys follows the next steps:
 * The issuer creates an issuing-private-key for the new group.
 * The issuer creates the group certificate that contains the group-public-key.
 * Through bulk-provisioning, the issuer generates unique Intel EPID member-private-keys.
