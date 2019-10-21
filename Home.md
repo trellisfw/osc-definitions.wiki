@@ -5,17 +5,17 @@
 
 ## Cryptographic Hash Functions and Data Integrity
 
-Trellis++ provides the first primitive, i.e., integrity protection of the private data and software code utilizing cryptographic hash functions. Cryptographic hash functions represent an input string or message as a hash value, i.e., a message digest.  This message digest is a compact and uniquely identifiable representation of the input string. More formally, cryptographic hash functions (hash functions in short) map an arbitrary length input message $m$ to a fixed-length output $h(m)$ referred to as hash-code, hash-value, or hash. For example: $hash = h(m)$
-%\\$h_{SHA256}(\“Trellis++\”)=“717860..1da0e5e979f95f68”$
+Trellis++ provides the first primitive, i.e., integrity protection of the private data and software code utilizing cryptographic hash functions. Cryptographic hash functions represent an input string or message as a hash value, i.e., a message digest.  This message digest is a compact and uniquely identifiable representation of the input string. More formally, cryptographic hash functions (hash functions in short) map an arbitrary length input message $m$ to a fixed-length output h(m) referred to as hash-code, hash-value, or hash. For example: hash = h(m)
+h_{SHA256}(“Trellis++”)=“717860..1da0e5e979f95f68”
 
 {cryptographic_hash_functions.png}
 
 The hash function h comprises the following properties:
-**Compression**: the function h with a domain D and range R maps a finite input of arbitrary bit-length, to an output h(x) of fixed-length; that is, h: D -> R and |D| > |R| and R is $n$ bits long.
-**Easy forward computation**: given an input string $x$ and a function h, h(x) is easy to compute.
-**Preimage resistance**: The output of the hash function $h$ must not reveal any information about the input message $m$. That is, given a message digest y but no corresponding input string x, it is computationally infeasible to find h(x') = y.
-2nd-preimage resistance: Given a fixed x and x != x', it is computationally infeasible to find h(x) = h(x').
-**Collision Resistance**: In simple words, it is extremely unlikely to find two different inputs that can produce the same digest (output.) It is computationally infeasible to compute h(x) = h(x'), given any two x and x’ where x and x' are distinct.
+* **Compression**: the function h with a domain D and range R maps a finite input of arbitrary bit-length, to an output h(x) of fixed-length; that is, h: D -> R and |D| > |R| and R is $n$ bits long.
+* **Easy forward computation**: given an input string $x$ and a function h, h(x) is easy to compute.
+* **Preimage resistance**: The output of the hash function $h$ must not reveal any information about the input message $m$. That is, given a message digest y but no corresponding input string x, it is computationally infeasible to find h(x') = y.
+* 2nd-preimage resistance: Given a fixed x and x != x', it is computationally infeasible to find h(x) = h(x').
+* **Collision Resistance**: In simple words, it is extremely unlikely to find two different inputs that can produce the same digest (output.) It is computationally infeasible to compute h(x) = h(x'), given any two x and x’ where x and x' are distinct.
 
 
 
