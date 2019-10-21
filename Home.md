@@ -2,6 +2,12 @@
 
 # Background
 
+# Architecture
+
+### Trellis++ model without TEEs
+
+
+
 **Note: Full description of use cases and applications will be posted after paper publication**.
 
 # **4.0 Example Applications**
