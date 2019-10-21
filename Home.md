@@ -41,7 +41,9 @@ Trusted Execution Environments (TEEs) are a recent industry innovation to enhanc
 
 To prove that a specific piece of code/algorithm is actually running in trusted hardware, Intel SGX relies on local and remote attestation.  The attestation mechanism provides _proofs_. A _proof_ comprises a cryptographic signature of the enclave's content (code, data, parameters) using the platform’s own secret attestation key.  In local attestation, the proof is verifiable by another enclave running in the same environment, allowing enclaves to securely collaborate to reach a result. In remote attestation, the signature on the proof can be verified by a third party as having originated from a piece of trusted hardware using the assumption that the secret key within the processor hardware is unknown outside of the hardware itself and the hardware never reports that key in any sort of processor instruction.
 
-{remote_attestation.png}
+<p align="center">
+  <img height="300" src="https://raw.githubusercontent.com/trellisfw/osc-definitions/master/assets/images/remote_attestation.png">
+</p>
 
 Remote attestation requires the Quoting Enclave (QE), shown as the bottom box inside the client’s trusted edge node in the Figure. The QE verifies the REPORT from the main enclave (left-hand green box). Also, the QE transforms the REPORT into a QUOTE by signing it with the platform’s Provisioning Key. The attestation process is as follows:
 
