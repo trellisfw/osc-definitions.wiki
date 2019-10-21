@@ -2,13 +2,14 @@
 
 # Background
 
-
 ## Cryptographic Hash Functions and Data Integrity
 
 Trellis++ provides the first primitive, i.e., integrity protection of the private data and software code utilizing cryptographic hash functions. Cryptographic hash functions represent an input string or message as a hash value, i.e., a message digest. This message digest is a compact and uniquely identifiable representation of the input string. More formally, cryptographic hash functions (hash functions in short) map an arbitrary length input message $m$ to a fixed-length output h(m) referred to as hash-code, hash-value, or hash. For example: hash = h(m)
 h_SHA256(“Trellis++”)=“717860..1da0e5e979f95f68”
 
-{cryptographic_hash_functions.png}
+<p align="center">
+  <img height="300" src="https://raw.githubusercontent.com/trellisfw/osc-definitions/master/assets/images/cryptographic_hash_functions.png">
+</p>
 
 The hash function h comprises the following properties:
 * **Compression**: the function h with a domain D and range R maps a finite input of arbitrary bit-length, to an output h(x) of fixed-length; that is, h: D -> R and |D| > |R| and R is n bits long.
